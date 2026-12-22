@@ -1,0 +1,1456 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyScope — Night-Sky Observation &amp; Site Quality Workbench</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0078D4',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#026EC1',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#313131',
+        'on-secondary': '#E4E4E4',
+        'secondary-container': '#252526',
+        'on-secondary-container': '#4FC1FF',
+        'tertiary': '#CCA700',
+        'on-tertiary': '#181818',
+        'tertiary-container': '#2E2A1A',
+        'on-tertiary-container': '#E2C08D',
+        'accent': '#3794FF',
+        'success': '#2EA043',
+        'on-success': '#FFFFFF',
+        'success-container': '#1A2B20',
+        'on-success-container': '#73C991',
+        'warning': '#CCA700',
+        'on-warning': '#181818',
+        'warning-container': '#2E2A1A',
+        'on-warning-container': '#E2C08D',
+        'error': '#F14C4C',
+        'on-error': '#FFFFFF',
+        'error-container': '#331C1C',
+        'on-error-container': '#F48771',
+        'background': '#181818',
+        'on-background': '#E4E4E4',
+        'surface': '#181818',
+        'surface-dim': '#141414',
+        'surface-bright': '#2A2A2A',
+        'surface-container-lowest': '#1F1F1F',
+        'surface-container-low': '#252526',
+        'surface-container': '#2A2A2A',
+        'surface-container-high': '#313131',
+        'surface-container-highest': '#383838',
+        'on-surface': '#E4E4E4',
+        'surface-variant': '#252526',
+        'on-surface-variant': '#9D9D9D',
+        'outline': '#454545',
+        'outline-variant': '#2B2B2B',
+        'inverse-surface': '#E4E4E4',
+        'inverse-on-surface': '#181818',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Newsreader"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>html { color-scheme: dark; } [hidden] { display: none !important; } .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <!-- Top App Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+      <div class="max-w-[1280px] mx-auto px-page-margin py-gutter-sm sm:py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">travel_explore</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface leading-none" data-design-text-token="headline-md">SkyScope</h1>
+            <p class="font-label text-label-md text-on-surface-variant mt-0.5 hidden sm:block" data-design-text-token="label-md">Night-Sky Observation &amp; Site Quality Workbench</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button id="btn-reset-demo" title="Reset Demo" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-2.5 sm:px-gutter-md py-gutter-sm rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+            <span class="hidden md:inline" data-design-text-token="label-lg">Reset Demo</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <button id="btn-load-csv" title="Load CSV" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-2.5 sm:px-gutter-md py-gutter-sm rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span class="hidden md:inline" data-design-text-token="label-lg">Load CSV</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <button id="btn-save-csv" title="Save CSV" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-2.5 sm:px-gutter-md py-gutter-sm rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+            <span class="hidden md:inline" data-design-text-token="label-lg">Save CSV</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <a id="btn-github-repo" title="GitHub Repo" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" href="https://github.com/Kaku-Dano/SkyScope" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-2.5 sm:px-gutter-md py-gutter-sm rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+            <span class="hidden md:inline" data-design-text-token="label-lg">GitHub Repo</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Focused Single-Column Workbench -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Hero Quality-Score Summary Strip -->
+      <section aria-label="Observing summary" class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md items-stretch">
+        <article data-component-id="card-hero-recommendation" data-component-type="card" data-component-variant="elevated" class="md:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Top Recommended Site</span>
+            <h2 id="hero-best-site" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Bale Mountains Plateau</h2>
+            <p id="hero-best-meta" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Bortle 2 · Ideal for Deep-Sky &amp; Light Survey</p>
+          </div>
+          <div class="shrink-0 flex flex-col items-end gap-1">
+            <span id="hero-best-score" class="font-mono text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">94 / 100</span>
+            <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Peak Conditions</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-metric" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Logged Observations</span>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="stat-total-sessions" class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">6</span>
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">3 session types</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-metric" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Registered Sites</span>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="stat-total-sites" class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">4</span>
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Ethiopia / Addis Region</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- CSV Save / Load Inline Banner (hidden by default) -->
+      <section id="csv-drawer" hidden aria-label="CSV Storage" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">description</span>
+            <h2 id="csv-drawer-title" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Saved CSV Snapshot (ObservationManager)</h2>
+          </div>
+          <button id="btn-close-csv" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close CSV panel" class="inline-flex items-center justify-center w-8 h-8 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <textarea id="csv-textarea" rows="4" class="w-full rounded border border-outline-variant bg-surface-container-lowest p-gutter-sm font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" aria-label="CSV observation data"></textarea>
+        <div class="flex items-center justify-between gap-gutter-md">
+          <p id="csv-status-msg" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Records are persisted locally. Paste CSV rows above and click Apply Imported Rows to reload.</p>
+          <button id="btn-apply-csv" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Apply Imported Rows</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3-Tab Workspace -->
+      <!-- COMPONENT: tabs-horizontal -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md">
+        <div role="tablist" aria-label="SkyScope workspace sections" class="flex items-center gap-gutter-lg border-b border-outline-variant">
+          <button role="tab" id="tab-log" aria-selected="true" aria-controls="panel-log" tabindex="0" class="pb-gutter-sm border-b-2 border-primary text-primary font-label text-label-lg transition-colors duration-state-change flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg">Log &amp; Score</span>
+          </button>
+          <button role="tab" id="tab-compare" aria-selected="false" aria-controls="panel-compare" tabindex="-1" class="pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+            <span data-design-text-token="label-lg">Compare Sites</span>
+          </button>
+          <button role="tab" id="tab-records" aria-selected="false" aria-controls="panel-records" tabindex="-1" class="pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_rows</span>
+            <span data-design-text-token="label-lg">Saved Records</span>
+          </button>
+        </div>
+
+        <!-- TAB PANEL 1: Log & Score -->
+        <div role="tabpanel" id="panel-log" aria-labelledby="tab-log" tabindex="0" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Left 7 cols: Site, Observation Type, Sky Conditions -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <!-- Step 1: Observing Site & Target -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">1. Observing Site &amp; Target</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">ObservingSite</span>
+              </header>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Select site</span>
+                  <select id="input-site" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-label text-label-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value="bale-mountains">Bale Mountains Plateau (Bortle 2)</option>
+                    <option value="entoto-eorc">Entoto Observatory (EORC) (Bortle 4)</option>
+                    <option value="sululta-plains">Sululta Plains (Bortle 5)</option>
+                    <option value="sit-rooftop">SIT Campus Rooftop (Bortle 7)</option>
+                  </select>
+                </label>
+
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Target object or survey</span>
+                  <input id="input-target" type="text" value="M31 Andromeda Galaxy" placeholder="e.g., M42 Orion Nebula or ISS Pass" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-label text-label-lg text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+              </div>
+            </article>
+
+            <!-- Step 2: Observation Type (Polymorphic Scoring) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">2. Observation Type</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">ObservationSession</span>
+              </header>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm items-stretch" role="radiogroup" aria-label="Observation type">
+                <!-- COMPONENT: card-interactive-2 -->
+                <div role="radio" aria-checked="true" tabindex="0" data-obs-type="deep-sky" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="obs-type-card bg-surface-container-lowest border-2 border-primary rounded-md p-gutter-sm flex flex-col gap-gutter-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change h-full">
+                  <div class="flex items-center justify-between gap-1">
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Deep-Sky</h3>
+                    <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">auto_awesome</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Prioritizes dark Bortle skies and low moonlight.</p>
+                </div>
+
+                <div role="radio" aria-checked="false" tabindex="0" data-obs-type="satellite" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="obs-type-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-sm flex flex-col gap-gutter-xs cursor-pointer hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change h-full">
+                  <div class="flex items-center justify-between gap-1">
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Satellite Pass</h3>
+                    <span class="material-symbols-outlined text-on-surface-variant text-[18px]" aria-hidden="true">satellite_alt</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Weights clear horizons and low cloud cover.</p>
+                </div>
+
+                <div role="radio" aria-checked="false" tabindex="0" data-obs-type="light-pollution" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="obs-type-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-sm flex flex-col gap-gutter-xs cursor-pointer hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change h-full">
+                  <div class="flex items-center justify-between gap-1">
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Light Survey</h3>
+                    <span class="material-symbols-outlined text-on-surface-variant text-[18px]" aria-hidden="true">light_mode</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Measures skyglow baseline &amp; transparency.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 3: Sky Conditions -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">3. Sky Conditions</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">SkyConditions</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-md">
+                <!-- Cloud Cover -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <label for="slider-cloud" class="font-label text-label-md text-on-surface">Cloud Cover</label>
+                    <span id="val-cloud" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">10%</span>
+                  </div>
+                  <input id="slider-cloud" type="range" min="0" max="100" value="10" class="w-full accent-primary cursor-pointer">
+                </div>
+
+                <!-- Moon Illumination -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <label for="slider-moon" class="font-label text-label-md text-on-surface">Moon Illumination</label>
+                    <span id="val-moon" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">15%</span>
+                  </div>
+                  <input id="slider-moon" type="range" min="0" max="100" value="15" class="w-full accent-primary cursor-pointer">
+                </div>
+
+                <!-- Atmospheric Transparency -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <label for="slider-transparency" class="font-label text-label-md text-on-surface">Atmospheric Transparency (1–10)</label>
+                    <span id="val-transparency" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">8 / 10</span>
+                  </div>
+                  <input id="slider-transparency" type="range" min="1" max="10" value="8" class="w-full accent-primary cursor-pointer">
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right 5 cols: Live Quality Score Readout + Save -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <div>
+                  <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Estimated Quality Score</h2>
+                  <p id="score-model-label" class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">DeepSkySession.calculateScore()</p>
+                </div>
+                <span id="score-tier-badge" class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Excellent</span>
+              </header>
+
+              <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex items-center justify-between">
+                <div class="flex items-center gap-gutter-xs">
+                  <span id="live-score" class="font-display text-display-lg text-primary tabular-nums" data-design-text-token="display-lg">89</span>
+                  <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">/ 100</span>
+                </div>
+                <span id="live-site-bortle" class="font-mono text-mono-md text-tertiary tabular-nums" data-design-text-token="mono-md">Bortle 2</span>
+              </div>
+
+              <!-- Score Breakdown -->
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Sky Clarity Impact</span>
+                  <span id="breakdown-cloud" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">90% clear</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Moonlight Penalty</span>
+                  <span id="breakdown-moon" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">-5 pts</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Transparency Bonus</span>
+                  <span id="breakdown-trans" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">+16 pts</span>
+                </div>
+              </div>
+
+              <p id="score-advice" class="font-body text-body-md text-on-surface-variant bg-surface-container-low rounded p-gutter-sm border border-outline-variant" data-design-text-token="body-md">
+                Strong dark-sky window. Faint nebulae and galaxy dust lanes will resolve cleanly at zenith.
+              </p>
+
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span id="save-feedback" class="font-label text-label-md text-success hidden" data-design-text-token="label-md">Saved to logbook</span>
+                <!-- COMPONENT: button-primary -->
+                <button id="btn-save-observation" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="ml-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_task</span>
+                  <span data-design-text-token="label-lg">Save Observation</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 2: Compare Sites -->
+        <div role="tabpanel" id="panel-compare" aria-labelledby="tab-compare" tabindex="0" hidden class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Observing Site Comparison</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Compare registered locations by Bortle class, average quality score, and recent sky conditions.</p>
+            </div>
+            <!-- COMPONENT: button-with-icon -->
+            <button id="btn-toggle-add-site" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_location_alt</span>
+              <span data-design-text-token="label-lg">Register Site</span>
+            </button>
+          </div>
+
+          <!-- Inline Register Site Form (hidden until toggled) -->
+          <form id="form-add-site" hidden class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md grid grid-cols-1 sm:grid-cols-5 gap-gutter-md items-end">
+            <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Site name</span>
+              <input id="new-site-name" type="text" required placeholder="e.g., Menagesha Suba Forest" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-label text-label-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Bortle class (1–9)</span>
+              <input id="new-site-bortle" type="number" min="1" max="9" value="3" required class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Coordinates</span>
+              <input id="new-site-coords" type="text" required placeholder="e.g., 9.01° N, 38.55° E" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <button type="submit" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">
+              <span data-design-text-token="label-lg">Add Site</span>
+            </button>
+          </form>
+
+          <!-- Inline Edit Site Form (hidden until Edit clicked) -->
+          <form id="form-edit-site" hidden class="bg-surface-container-low border border-primary rounded-md p-gutter-md grid grid-cols-1 sm:grid-cols-5 gap-gutter-sm items-end">
+            <input id="edit-site-id" type="hidden">
+            <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Edit site name</span>
+              <input id="edit-site-name" type="text" required class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-xs font-label text-label-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Bortle (1–9)</span>
+              <input id="edit-site-bortle" type="number" min="1" max="9" required class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-xs font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Coordinates</span>
+              <input id="edit-site-coords" type="text" required class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs sm:col-span-3">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Best For tags</span>
+              <input id="edit-site-bestfor" type="text" required class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-xs font-label text-label-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <div class="flex items-center gap-gutter-xs sm:col-span-2 justify-end">
+              <button id="btn-cancel-edit-site" type="button" class="px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container">Cancel</button>
+              <button type="submit" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">Save Changes</button>
+            </div>
+          </form>
+
+          <!-- COMPONENT: table-sites -->
+          <div data-component-id="table-sites" data-component-type="table" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Observing Site</th>
+                    <th scope="col" id="th-sort-bortle" aria-sort="none" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">
+                      <button type="button" id="btn-sort-bortle" class="inline-flex items-center gap-1 hover:text-primary focus-visible:outline-none">
+                        <span>Bortle Class</span>
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">unfold_more</span>
+                      </button>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Coordinates</th>
+                    <th scope="col" id="th-sort-score" aria-sort="descending" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">
+                      <button type="button" id="btn-sort-score" class="inline-flex items-center gap-1 hover:text-primary focus-visible:outline-none">
+                        <span>Avg Quality Score</span>
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">unfold_more</span>
+                      </button>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Best For</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="sites-table-body" class="divide-y divide-outline-variant">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 3: Saved Records -->
+        <div role="tabpanel" id="panel-records" aria-labelledby="tab-records" tabindex="0" hidden class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-end gap-gutter-md">
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full sm:w-72">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Search observation logs</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-outline absolute left-3 pointer-events-none">search</span>
+                  <input id="search-records" type="search" placeholder="Search site, target, or type..." class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-9 pr-gutter-md py-gutter-sm font-label text-label-lg text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs w-full sm:w-52">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Sort logs by</span>
+                <select id="sort-records" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-label text-label-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="date-desc">Date (Newest)</option>
+                  <option value="date-asc">Date (Oldest)</option>
+                  <option value="score-desc">Score (High to Low)</option>
+                  <option value="score-asc">Score (Low to High)</option>
+                  <option value="site-asc">Site Name (A–Z)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="flex items-center gap-gutter-xs" role="group" aria-label="Filter by observation type">
+              <button type="button" data-filter-type="all" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md">All</button>
+              <button type="button" data-filter-type="deep-sky" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md">Deep-Sky</button>
+              <button type="button" data-filter-type="satellite" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md">Satellite Pass</button>
+              <button type="button" data-filter-type="light-pollution" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md">Light Survey</button>
+            </div>
+          </div>
+
+          <!-- COMPONENT: table-interactive -->
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Date</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Observing Site</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Type</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Target</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Conditions</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Score</th>
+                  </tr>
+                </thead>
+                <tbody id="records-table-body" class="divide-y divide-outline-variant">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Java OOP Implementation Timeline & Gantt Chart -->
+      <section aria-label="Java OOP Implementation Timeline and Gantt Chart" class="flex flex-col gap-gutter-md pt-gutter-md border-t border-outline-variant">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Implementation Timeline &amp; Java OOP Architecture</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Six-week Java 17+ OOP build schedule — all core domain, scoring, comparison, CSV I/O, and test milestones completed.</p>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm" data-design-text-token="mono-sm">Java 17+ (Main.java)</span>
+            <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-mono text-mono-sm" data-design-text-token="mono-sm">6 / 6 Completed</span>
+          </div>
+        </div>
+
+        <!-- Gantt Chart Card -->
+        <article data-component-id="card-gantt" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <div class="min-w-[760px]">
+              <!-- Gantt Header -->
+              <div class="grid grid-cols-12 bg-surface-container-low border-b border-outline-variant px-gutter-md py-gutter-sm items-center">
+                <div class="col-span-4 font-label text-label-md text-on-surface-variant">Milestone &amp; Java Classes</div>
+                <div class="col-span-2 font-label text-label-md text-on-surface-variant">Status</div>
+                <div class="col-span-6 grid grid-cols-6 text-center font-mono text-mono-sm text-on-surface-variant tabular-nums">
+                  <span>Wk 1</span>
+                  <span>Wk 2</span>
+                  <span>Wk 3</span>
+                  <span>Wk 4</span>
+                  <span>Wk 5</span>
+                  <span>Wk 6</span>
+                </div>
+              </div>
+
+              <!-- Gantt Rows -->
+              <div class="divide-y divide-outline-variant">
+                <!-- Row 1 -->
+                <div class="grid grid-cols-12 px-gutter-md py-gutter-sm items-center gap-gutter-xs">
+                  <div class="col-span-4">
+                    <div class="font-title text-title-md text-on-surface" data-design-text-token="title-md">1. Core Domain</div>
+                    <div class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">ObservingSite.java, SkyConditions.java</div>
+                  </div>
+                  <div class="col-span-2">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+                  </div>
+                  <div class="col-span-6 grid grid-cols-6 items-center gap-1">
+                    <div class="col-span-2 h-6 rounded bg-primary text-on-primary font-mono text-mono-sm flex items-center justify-center tabular-nums">Wk 1–2 · Done</div>
+                  </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="grid grid-cols-12 px-gutter-md py-gutter-sm items-center gap-gutter-xs">
+                  <div class="col-span-4">
+                    <div class="font-title text-title-md text-on-surface" data-design-text-token="title-md">2. Session Hierarchy</div>
+                    <div class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">ObservationSession &amp; 3 Subclasses</div>
+                  </div>
+                  <div class="col-span-2">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+                  </div>
+                  <div class="col-span-6 grid grid-cols-6 items-center gap-1">
+                    <div class="col-start-2 col-span-2 h-6 rounded bg-primary-container text-on-primary-container font-mono text-mono-sm flex items-center justify-center tabular-nums">Wk 2–3 · Done</div>
+                  </div>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="grid grid-cols-12 px-gutter-md py-gutter-sm items-center gap-gutter-xs">
+                  <div class="col-span-4">
+                    <div class="font-title text-title-md text-on-surface" data-design-text-token="title-md">3. Quality Scoring (0–100)</div>
+                    <div class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">@Override calculateScore()</div>
+                  </div>
+                  <div class="col-span-2">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+                  </div>
+                  <div class="col-span-6 grid grid-cols-6 items-center gap-1">
+                    <div class="col-start-3 col-span-2 h-6 rounded bg-secondary text-on-secondary font-mono text-mono-sm flex items-center justify-center tabular-nums">Wk 3–4 · Done</div>
+                  </div>
+                </div>
+
+                <!-- Row 4 -->
+                <div class="grid grid-cols-12 px-gutter-md py-gutter-sm items-center gap-gutter-xs">
+                  <div class="col-span-4">
+                    <div class="font-title text-title-md text-on-surface" data-design-text-token="title-md">4. Search &amp; Comparison</div>
+                    <div class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">ObservationManager.java (ArrayList + HashMap)</div>
+                  </div>
+                  <div class="col-span-2">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+                  </div>
+                  <div class="col-span-6 grid grid-cols-6 items-center gap-1">
+                    <div class="col-start-4 col-span-2 h-6 rounded bg-tertiary text-on-tertiary font-mono text-mono-sm flex items-center justify-center tabular-nums">Wk 4–5 · Done</div>
+                  </div>
+                </div>
+
+                <!-- Row 5 -->
+                <div class="grid grid-cols-12 px-gutter-md py-gutter-sm items-center gap-gutter-xs">
+                  <div class="col-span-4">
+                    <div class="font-title text-title-md text-on-surface" data-design-text-token="title-md">5. CSV I/O &amp; Console Menu</div>
+                    <div class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Main.java (Scanner, java.io CSV)</div>
+                  </div>
+                  <div class="col-span-2">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+                  </div>
+                  <div class="col-span-6 grid grid-cols-6 items-center gap-1">
+                    <div class="col-start-5 col-span-1 h-6 rounded bg-primary text-on-primary font-mono text-mono-sm flex items-center justify-center tabular-nums">Wk 5</div>
+                  </div>
+                </div>
+
+                <!-- Row 6 -->
+                <div class="grid grid-cols-12 px-gutter-md py-gutter-sm items-center gap-gutter-xs">
+                  <div class="col-span-4">
+                    <div class="font-title text-title-md text-on-surface" data-design-text-token="title-md">6. Integration &amp; Testing</div>
+                    <div class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">SkyScopeTest.java</div>
+                  </div>
+                  <div class="col-span-2">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+                  </div>
+                  <div class="col-span-6 grid grid-cols-6 items-center gap-1">
+                    <div class="col-start-6 col-span-1 h-6 rounded bg-success text-on-success font-mono text-mono-sm flex items-center justify-center tabular-nums">Wk 6</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tabbed Java Source Viewer -->
+        <article data-component-id="card-java-source-viewer" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+          <header class="bg-surface-container-low border-b border-outline-variant px-gutter-md pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-1" role="tablist" aria-label="Java source files">
+              <button type="button" role="tab" aria-selected="true" data-java-tab="ObservingSite" class="java-file-tab px-3 py-2 font-mono text-mono-sm border-b-2 border-primary text-primary bg-surface-container-lowest rounded-t">ObservingSite.java</button>
+              <button type="button" role="tab" aria-selected="false" data-java-tab="SkyConditions" class="java-file-tab px-3 py-2 font-mono text-mono-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface">SkyConditions.java</button>
+              <button type="button" role="tab" aria-selected="false" data-java-tab="ObservationSession" class="java-file-tab px-3 py-2 font-mono text-mono-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface">ObservationSession.java</button>
+              <button type="button" role="tab" aria-selected="false" data-java-tab="ObservationManager" class="java-file-tab px-3 py-2 font-mono text-mono-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface">ObservationManager.java</button>
+              <button type="button" role="tab" aria-selected="false" data-java-tab="Main" class="java-file-tab px-3 py-2 font-mono text-mono-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface">Main.java</button>
+            </div>
+            <span id="java-file-role" class="font-label text-label-md text-on-surface-variant pb-2">Encapsulated Site Model · Validation &amp; Coordinates</span>
+          </header>
+          <div class="p-gutter-md">
+            <pre id="java-source-code" class="bg-surface-container-low border border-outline-variant rounded p-gutter-md font-mono text-mono-sm text-on-surface overflow-x-auto leading-relaxed"><code></code></pre>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'skyscope_records_ethiopia_v1';
+      const SITES_STORAGE_KEY = 'skyscope_sites_ethiopia_v1';
+
+      const defaultSites = [
+        { id: 'bale-mountains', name: 'Bale Mountains Plateau', bortle: 2, coords: '6.83° N, 39.73° E', bestFor: 'Deep-Sky & Light Survey' },
+        { id: 'entoto-eorc', name: 'Entoto Observatory (EORC)', bortle: 4, coords: '9.10° N, 38.76° E', bestFor: 'Deep-Sky & Satellite Pass' },
+        { id: 'sululta-plains', name: 'Sululta Plains', bortle: 5, coords: '9.18° N, 38.75° E', bestFor: 'Satellite Pass & Planetary' },
+        { id: 'sit-rooftop', name: 'SIT Campus Rooftop', bortle: 7, coords: '8.88° N, 38.81° E', bestFor: 'Satellite Pass & Light Survey' }
+      ];
+
+      let sites = defaultSites.map(s => ({ ...s }));
+      try {
+  const rawSites = localStorage.getItem(SITES_STORAGE_KEY);
+  if (rawSites) {
+    const parsedSites = JSON.parse(rawSites);
+    if (Array.isArray(parsedSites) && parsedSites.length) sites = parsedSites;
+  }
+} catch (e) {}
+
+function saveSites() {
+  try { localStorage.setItem(SITES_STORAGE_KEY, JSON.stringify(sites)); } catch (e) {}
+}
+
+      const defaultRecords = [
+        { id: 1, date: '2026-12-06', siteId: 'bale-mountains', siteName: 'Bale Mountains Plateau', type: 'deep-sky', target: 'M31 Andromeda Galaxy', cloud: 6, moon: 10, transparency: 9, score: 94 },
+        { id: 2, date: '2026-12-04', siteId: 'entoto-eorc', siteName: 'Entoto Observatory (EORC)', type: 'satellite', target: 'ISS Zenith Pass (-3.8m)', cloud: 14, moon: 22, transparency: 8, score: 85 },
+        { id: 3, date: '2026-12-01', siteId: 'bale-mountains', siteName: 'Bale Mountains Plateau', type: 'light-pollution', target: 'Zenith SQM-L Survey', cloud: 8, moon: 5, transparency: 9, score: 92 },
+        { id: 4, date: '2026-11-28', siteId: 'sululta-plains', siteName: 'Sululta Plains', type: 'satellite', target: 'ETRSS-1 Sun-Sync Pass', cloud: 18, moon: 38, transparency: 7, score: 76 },
+        { id: 5, date: '2026-11-24', siteId: 'sit-rooftop', siteName: 'SIT Campus Rooftop', type: 'light-pollution', target: 'Addis Urban Skyglow Baseline', cloud: 12, moon: 60, transparency: 6, score: 48 },
+        { id: 6, date: '2026-11-20', siteId: 'entoto-eorc', siteName: 'Entoto Observatory (EORC)', type: 'deep-sky', target: 'M42 Orion Nebula', cloud: 16, moon: 12, transparency: 8, score: 82 }
+      ];
+
+      let records = defaultRecords.slice();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) records = parsed;
+        }
+      } catch (e) {}
+
+      let activeObsType = 'deep-sky';
+      let activeFilterType = 'all';
+      let activeRecordSort = 'date-desc';
+      let siteSortKey = 'score';
+      let siteSortDir = 'desc';
+      let userEditedTarget = false;
+
+      const defaultTargets = {
+        'deep-sky': 'M31 Andromeda Galaxy',
+        'satellite': 'ISS Zenith Pass',
+        'light-pollution': 'Zenith SQM-L Survey'
+      };
+
+      const siteSelect = document.getElementById('input-site');
+      const targetInput = document.getElementById('input-target');
+      const cloudSlider = document.getElementById('slider-cloud');
+      const moonSlider = document.getElementById('slider-moon');
+      const transSlider = document.getElementById('slider-transparency');
+
+      targetInput.addEventListener('input', () => {
+        const val = targetInput.value.trim();
+        if (!val) {
+          userEditedTarget = false;
+        } else {
+          userEditedTarget = !Object.values(defaultTargets).includes(val);
+        }
+      });
+
+      function calculateScore(bortle, type, cloud, moon, trans) {
+        let raw = 100;
+        let cloudPenalty = 0;
+        let moonPenalty = 0;
+        let bortlePenalty = 0;
+        let transBonus = trans * 2;
+
+        if (type === 'deep-sky') {
+          cloudPenalty = Math.round(cloud * 0.65);
+          moonPenalty = Math.round(moon * 0.35);
+          bortlePenalty = (bortle - 1) * 5;
+          raw = 86 - cloudPenalty - moonPenalty - bortlePenalty + transBonus;
+        } else if (type === 'satellite') {
+          cloudPenalty = Math.round(cloud * 0.75);
+          moonPenalty = Math.round(moon * 0.10);
+          bortlePenalty = (bortle - 1) * 1.5;
+          raw = 84 - cloudPenalty - moonPenalty - bortlePenalty + transBonus;
+        } else {
+          cloudPenalty = Math.round(cloud * 0.50);
+          moonPenalty = Math.round(moon * 0.25);
+          bortlePenalty = (bortle - 1) * 6;
+          raw = 88 - cloudPenalty - moonPenalty - bortlePenalty + transBonus;
+        }
+
+        const score = Math.max(0, Math.min(100, Math.round(raw)));
+        return { score, cloudPenalty, moonPenalty, transBonus };
+      }
+
+      function updateLiveScorer() {
+        const site = sites.find(s => s.id === siteSelect.value) || sites[0];
+        const cloud = Number(cloudSlider.value);
+        const moon = Number(moonSlider.value);
+        const trans = Number(transSlider.value);
+
+        document.getElementById('val-cloud').textContent = cloud + '%';
+        document.getElementById('val-moon').textContent = moon + '%';
+        document.getElementById('val-transparency').textContent = trans + ' / 10';
+        document.getElementById('live-site-bortle').textContent = 'Bortle ' + site.bortle;
+
+        const res = calculateScore(site.bortle, activeObsType, cloud, moon, trans);
+        document.getElementById('live-score').textContent = res.score;
+        document.getElementById('breakdown-cloud').textContent = (100 - cloud) + '% clear';
+        document.getElementById('breakdown-moon').textContent = '-' + res.moonPenalty + ' pts';
+        document.getElementById('breakdown-trans').textContent = '+' + res.transBonus + ' pts';
+
+        const modelNames = {
+          'deep-sky': 'DeepSkySession.calculateScore()',
+          'satellite': 'SatellitePassSession.calculateScore()',
+          'light-pollution': 'LightPollutionSurvey.calculateScore()'
+        };
+        document.getElementById('score-model-label').textContent = modelNames[activeObsType];
+
+        const badge = document.getElementById('score-tier-badge');
+        const advice = document.getElementById('score-advice');
+        if (res.score >= 80) {
+          badge.textContent = 'Excellent';
+          badge.className = 'px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md';
+          advice.textContent = 'Strong observing window. Minimal interference for your selected session type.';
+        } else if (res.score >= 55) {
+          badge.textContent = 'Fair';
+          badge.className = 'px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md';
+          advice.textContent = 'Usable conditions, though moonlight or cloud patches may limit faint targets.';
+        } else {
+          badge.textContent = 'Poor';
+          badge.className = 'px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-md';
+          advice.textContent = 'Heavy interference detected. Consider relocating to a lower-Bortle site or rescheduling.';
+        }
+      }
+
+      // Observation Type radio cards + Smart Target Defaults
+      const obsCards = document.querySelectorAll('.obs-type-card');
+      obsCards.forEach(card => {
+        function selectCard() {
+          activeObsType = card.getAttribute('data-obs-type');
+          obsCards.forEach(c => {
+            const isSelected = c === card;
+            c.setAttribute('aria-checked', String(isSelected));
+            c.classList.toggle('border-2', isSelected);
+            c.classList.toggle('border-primary', isSelected);
+            c.classList.toggle('border', !isSelected);
+            c.classList.toggle('border-outline-variant', !isSelected);
+          });
+          const nextDefault = defaultTargets[activeObsType] || 'M31 Andromeda Galaxy';
+          targetInput.placeholder = 'e.g., ' + nextDefault;
+          if (!userEditedTarget) {
+            targetInput.value = nextDefault;
+          }
+          updateLiveScorer();
+        }
+        card.addEventListener('click', selectCard);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectCard();
+          }
+        });
+      });
+
+      [siteSelect, cloudSlider, moonSlider, transSlider].forEach(el => {
+        el.addEventListener('input', updateLiveScorer);
+      });
+
+      // Save Observation
+      document.getElementById('btn-save-observation').addEventListener('click', () => {
+        const site = sites.find(s => s.id === siteSelect.value) || sites[0];
+        const cloud = Number(cloudSlider.value);
+        const moon = Number(moonSlider.value);
+        const trans = Number(transSlider.value);
+        const res = calculateScore(site.bortle, activeObsType, cloud, moon, trans);
+        const newRec = {
+          id: Date.now(),
+          date: new Date().toISOString().slice(0, 10),
+          siteId: site.id,
+          siteName: site.name,
+          type: activeObsType,
+          target: targetInput.value.trim() || defaultTargets[activeObsType],
+          cloud,
+          moon,
+          transparency: trans,
+          score: res.score
+        };
+        records.unshift(newRec);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
+
+        const fb = document.getElementById('save-feedback');
+        fb.classList.remove('hidden');
+        setTimeout(() => fb.classList.add('hidden'), 2400);
+        renderAllTables();
+      });
+
+            // Tabs switching
+      const tabs = [
+        { tab: document.getElementById('tab-log'), panel: document.getElementById('panel-log') },
+        { tab: document.getElementById('tab-compare'), panel: document.getElementById('panel-compare') },
+        { tab: document.getElementById('tab-records'), panel: document.getElementById('panel-records') }
+      ].filter(item => item.tab && item.panel);
+
+      function activateTab(targetTab) {
+        tabs.forEach(item => {
+          const active = item.tab === targetTab;
+          item.tab.setAttribute('aria-selected', String(active));
+          item.tab.setAttribute('tabindex', active ? '0' : '-1');
+          item.tab.classList.toggle('border-primary', active);
+          item.tab.classList.toggle('text-primary', active);
+          item.tab.classList.toggle('border-transparent', !active);
+          item.tab.classList.toggle('text-on-surface-variant', !active);
+          if (active) {
+            item.panel.removeAttribute('hidden');
+            item.panel.style.display = '';
+          } else {
+            item.panel.setAttribute('hidden', '');
+            item.panel.style.display = 'none';
+          }
+        });
+      }
+
+      tabs.forEach(({ tab }) => {
+        tab.addEventListener('click', () => activateTab(tab));
+      });
+
+      if (tabs.length) activateTab(tabs[0].tab);
+
+
+      function getSiteAvgScore(site) {
+        const siteRecs = records.filter(r => r.siteId === site.id);
+        return siteRecs.length
+          ? Math.round(siteRecs.reduce((acc, r) => acc + r.score, 0) / siteRecs.length)
+          : Math.max(30, 98 - site.bortle * 7);
+      }
+
+      function syncSiteDropdown() {
+        const prev = siteSelect.value;
+        siteSelect.innerHTML = sites.map(s => `<option value="${s.id}">${s.name} (Bortle ${s.bortle})</option>`).join('');
+        if (sites.some(s => s.id === prev)) siteSelect.value = prev;
+      }
+
+      // Render Site Comparison & Saved Records
+      function renderAllTables() {
+        document.getElementById('stat-total-sessions').textContent = String(records.length);
+        document.getElementById('stat-total-sites').textContent = String(sites.length);
+
+        const enrichedSites = sites.map(site => ({ ...site, avgScore: getSiteAvgScore(site) }));
+        enrichedSites.sort((a, b) => {
+          const cmp = siteSortKey === 'bortle' ? (a.bortle - b.bortle) : (a.avgScore - b.avgScore);
+          return siteSortDir === 'asc' ? cmp : -cmp;
+        });
+
+        // Update hero recommendation
+        const topSite = enrichedSites.slice().sort((a, b) => b.avgScore - a.avgScore)[0];
+        if (topSite) {
+          document.getElementById('hero-best-site').textContent = topSite.name;
+          document.getElementById('hero-best-meta').textContent = `Bortle ${topSite.bortle} · Ideal for ${topSite.bestFor}`;
+          document.getElementById('hero-best-score').textContent = `${topSite.avgScore} / 100`;
+        }
+
+        const sitesBody = document.getElementById('sites-table-body');
+        sitesBody.innerHTML = enrichedSites.map(site => `
+          <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+            <td class="px-gutter-md py-gutter-sm font-title text-title-md text-on-surface">${site.name}</td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface-variant tabular-nums">Bortle ${site.bortle}</td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface-variant tabular-nums">${site.coords}</td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-primary tabular-nums">${site.avgScore} / 100</td>
+            <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface-variant">${site.bestFor}</td>
+            <td class="px-gutter-md py-gutter-sm text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-gutter-xs">
+                <button type="button" data-log-site="${site.id}" class="btn-log-here px-gutter-sm py-1 rounded bg-secondary-container text-on-secondary-container font-label text-label-md hover:opacity-90">Log here</button>
+                <button type="button" data-edit-site="${site.id}" class="btn-edit-site px-gutter-sm py-1 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container-low">Edit</button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+
+        // Wire row actions
+        sitesBody.querySelectorAll('.btn-log-here').forEach(btn => {
+          btn.addEventListener('click', () => {
+            siteSelect.value = btn.getAttribute('data-log-site');
+            updateLiveScorer();
+            activateTab(document.getElementById('tab-log'));
+          });
+        });
+
+        sitesBody.querySelectorAll('.btn-edit-site').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const site = sites.find(s => s.id === btn.getAttribute('data-edit-site'));
+            if (!site) return;
+            document.getElementById('edit-site-id').value = site.id;
+            document.getElementById('edit-site-name').value = site.name;
+            document.getElementById('edit-site-bortle').value = String(site.bortle);
+            document.getElementById('edit-site-coords').value = site.coords;
+            document.getElementById('edit-site-bestfor').value = site.bestFor;
+            document.getElementById('form-edit-site').removeAttribute('hidden');
+          });
+        });
+
+        const query = (document.getElementById('search-records').value || '').toLowerCase();
+        const typeLabels = {
+          'deep-sky': 'Deep-Sky',
+          'satellite': 'Satellite Pass',
+          'light-pollution': 'Light Survey'
+        };
+
+        const filtered = records.filter(r => {
+          const matchesType = activeFilterType === 'all' || r.type === activeFilterType;
+          const matchesQuery = !query ||
+            r.siteName.toLowerCase().includes(query) ||
+            r.target.toLowerCase().includes(query) ||
+            typeLabels[r.type].toLowerCase().includes(query);
+          return matchesType && matchesQuery;
+        });
+
+        filtered.sort((a, b) => {
+          if (activeRecordSort === 'date-asc') return a.date.localeCompare(b.date);
+          if (activeRecordSort === 'score-desc') return b.score - a.score;
+          if (activeRecordSort === 'score-asc') return a.score - b.score;
+          if (activeRecordSort === 'site-asc') return a.siteName.localeCompare(b.siteName);
+          return b.date.localeCompare(a.date);
+        });
+
+        const recBody = document.getElementById('records-table-body');
+        recBody.innerHTML = filtered.map(r => `
+          <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface-variant tabular-nums">${r.date}</td>
+            <td class="px-gutter-md py-gutter-sm font-title text-title-md text-on-surface">${r.siteName}</td>
+            <td class="px-gutter-md py-gutter-sm">
+              <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">${typeLabels[r.type]}</span>
+            </td>
+            <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">${r.target}</td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums">Cloud ${r.cloud}% · Moon ${r.moon}% · Trans ${r.transparency}/10</td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-primary tabular-nums">${r.score} / 100</td>
+          </tr>
+        `).join('');
+      }
+
+      // Compare Sites Column Header Sorting
+      document.getElementById('btn-sort-bortle').addEventListener('click', () => {
+        siteSortDir = (siteSortKey === 'bortle' && siteSortDir === 'asc') ? 'desc' : 'asc';
+        siteSortKey = 'bortle';
+        document.getElementById('th-sort-bortle').setAttribute('aria-sort', siteSortDir === 'asc' ? 'ascending' : 'descending');
+        document.getElementById('th-sort-score').setAttribute('aria-sort', 'none');
+        renderAllTables();
+      });
+
+      document.getElementById('btn-sort-score').addEventListener('click', () => {
+        siteSortDir = (siteSortKey === 'score' && siteSortDir === 'desc') ? 'asc' : 'desc';
+        siteSortKey = 'score';
+        document.getElementById('th-sort-score').setAttribute('aria-sort', siteSortDir === 'asc' ? 'ascending' : 'descending');
+        document.getElementById('th-sort-bortle').setAttribute('aria-sort', 'none');
+        renderAllTables();
+      });
+
+      // Edit Site Form Submit & Cancel
+      const formEditSite = document.getElementById('form-edit-site');
+      document.getElementById('btn-cancel-edit-site').addEventListener('click', () => {
+        formEditSite.setAttribute('hidden', '');
+      });
+      formEditSite.addEventListener('submit', e => {
+        e.preventDefault();
+        const id = document.getElementById('edit-site-id').value;
+        const site = sites.find(s => s.id === id);
+        if (!site) return;
+
+        site.name = document.getElementById('edit-site-name').value.trim() || site.name;
+        site.bortle = Math.max(1, Math.min(9, Number(document.getElementById('edit-site-bortle').value) || site.bortle));
+        site.coords = document.getElementById('edit-site-coords').value.trim() || site.coords;
+        site.bestFor = document.getElementById('edit-site-bestfor').value.trim() || site.bestFor;
+
+        // Recalculate all affected records for this site immediately
+        records.forEach(r => {
+          if (r.siteId === site.id) {
+            r.siteName = site.name;
+            r.score = calculateScore(site.bortle, r.type, r.cloud, r.moon, r.transparency).score;
+          }
+        });
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (err) {}
+        saveSites();
+
+        syncSiteDropdown();
+        updateLiveScorer();
+        formEditSite.setAttribute('hidden', '');
+        renderAllTables();
+      });
+
+      // Search, Sort & Filter chips
+      document.getElementById('search-records').addEventListener('input', renderAllTables);
+      document.getElementById('sort-records').addEventListener('change', e => {
+        activeRecordSort = e.target.value;
+        renderAllTables();
+      });
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          activeFilterType = chip.getAttribute('data-filter-type');
+          document.querySelectorAll('.filter-chip').forEach(c => {
+            const active = c === chip;
+            c.className = active
+              ? 'filter-chip px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md'
+              : 'filter-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md';
+          });
+          renderAllTables();
+        });
+      });
+
+      // Add Site toggle & submit
+      const formAddSite = document.getElementById('form-add-site');
+      document.getElementById('btn-toggle-add-site').addEventListener('click', () => {
+        if (formAddSite.hasAttribute('hidden')) formAddSite.removeAttribute('hidden');
+        else formAddSite.setAttribute('hidden', '');
+      });
+      formAddSite.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('new-site-name').value.trim();
+        const bortle = Math.max(1, Math.min(9, Number(document.getElementById('new-site-bortle').value) || 4));
+        const coords = document.getElementById('new-site-coords').value.trim() || 'Coordinates pending';
+        if (!name) return;
+
+        const baseId = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'site';
+        let id = baseId;
+        let suffix = 2;
+        while (sites.some(s => s.id === id)) {
+          id = `${baseId}-${suffix++}`;
+        }
+
+        sites.push({
+          id,
+          name,
+          bortle,
+          coords,
+          bestFor: bortle <= 3 ? 'Deep-Sky & Light Survey' : 'Satellite Pass'
+        });
+        saveSites();
+        syncSiteDropdown();
+        formAddSite.reset();
+        formAddSite.setAttribute('hidden', '');
+        renderAllTables();
+      });
+
+      // CSV Save / Load inline panel
+      const csvDrawer = document.getElementById('csv-drawer');
+      const csvText = document.getElementById('csv-textarea');
+
+      function escapeCsvField(val) {
+        const str = String(val ?? '');
+        return /[",\r\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+      }
+
+      function parseCsvRow(line) {
+        const fields = [];
+        let current = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (inQuotes) {
+            if (ch === '"' && line[i + 1] === '"') {
+              current += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              current += ch;
+            }
+          } else if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            fields.push(current.trim());
+            current = '';
+          } else {
+            current += ch;
+          }
+        }
+        fields.push(current.trim());
+        return fields;
+      }
+
+      function toCsv() {
+        const header = 'date,siteName,type,target,cloud,moon,transparency,score';
+        const rows = records.map(r => [
+          r.date,
+          escapeCsvField(r.siteName),
+          r.type,
+          escapeCsvField(r.target),
+          r.cloud,
+          r.moon,
+          r.transparency,
+          r.score
+        ].join(','));
+        return [header, ...rows].join('\n');
+      }
+
+      document.getElementById('btn-save-csv').addEventListener('click', () => {
+        csvText.value = toCsv();
+        csvDrawer.removeAttribute('hidden');
+      });
+      document.getElementById('btn-load-csv').addEventListener('click', () => {
+        if (!csvText.value) csvText.value = toCsv();
+        csvDrawer.removeAttribute('hidden');
+      });
+      document.getElementById('btn-close-csv').addEventListener('click', () => {
+        csvDrawer.setAttribute('hidden', '');
+      });
+      document.getElementById('btn-apply-csv').addEventListener('click', () => {
+        const validTypes = new Set(['deep-sky', 'satellite', 'light-pollution']);
+        const lines = csvText.value.trim().split(/\r?\n/).slice(1).filter(l => l.trim());
+        const parsed = lines.map((line, idx) => {
+          const parts = parseCsvRow(line);
+          if (parts.length < 8) return null;
+          const siteName = parts[1];
+          const matchedSite = sites.find(s => s.name === siteName) || sites[0];
+          const rawType = parts[2];
+          return {
+            id: Date.now() + idx,
+            date: parts[0],
+            siteId: matchedSite.id,
+            siteName,
+            type: validTypes.has(rawType) ? rawType : 'deep-sky',
+            target: parts[3],
+            cloud: Number(parts[4]) || 0,
+            moon: Number(parts[5]) || 0,
+            transparency: Number(parts[6]) || 5,
+            score: Number(parts[7]) || 50
+          };
+        }).filter(Boolean);
+
+        const statusMsg = document.getElementById('csv-status-msg');
+        if (parsed.length) {
+          records = parsed;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
+          renderAllTables();
+          statusMsg.textContent = `Imported ${parsed.length} observation record(s).`;
+          csvDrawer.setAttribute('hidden', '');
+        } else {
+          statusMsg.textContent = 'No valid CSV rows found. Keep the header row and 8 columns per line.';
+        }
+      });
+
+      document.getElementById('btn-reset-demo').addEventListener('click', () => {
+        sites = defaultSites.map(s => ({ ...s }));
+        records = defaultRecords.slice();
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(SITES_STORAGE_KEY);
+        } catch (e) {}
+        syncSiteDropdown();
+        updateLiveScorer();
+        renderAllTables();
+      });
+
+      const javaSources = {
+        ObservingSite: {
+          role: 'Encapsulated Site Model · Validation & Coordinates',
+          code: `import java.util.Objects;
+
+public class ObservingSite {
+    private String id;
+    private String name;
+    private int bortleClass;
+    private double latitude;
+    private double longitude;
+
+    public ObservingSite(String id, String name, int bortleClass, double latitude, double longitude) {
+        setId(id);
+        setName(name);
+        setBortleClass(bortleClass);
+        setLatitude(latitude);
+        setLongitude(longitude);
+    }
+
+    public String getId() { return id; }
+    public void setId(String id) {
+        if (id == null || id.isBlank()) throw new IllegalArgumentException("Site ID must not be null or blank.");
+        this.id = id.trim();
+    }
+
+    public String getName() { return name; }
+    public void setName(String name) {
+        if (name == null || name.isBlank()) throw new IllegalArgumentException("Site name must not be null or blank.");
+        this.name = name.trim();
+    }
+
+    public int getBortleClass() { return bortleClass; }
+    public void setBortleClass(int bortleClass) {
+        if (bortleClass < 1 || bortleClass > 9) throw new IllegalArgumentException("Bortle class must be 1–9.");
+        this.bortleClass = bortleClass;
+    }
+
+    public double getLatitude() { return latitude; }
+    public void setLatitude(double latitude) {
+        if (Double.isNaN(latitude) || latitude < -90.0 || latitude > 90.0) throw new IllegalArgumentException("Invalid latitude.");
+        this.latitude = latitude;
+    }
+
+    public double getLongitude() { return longitude; }
+    public void setLongitude(double longitude) {
+        if (Double.isNaN(longitude) || longitude < -180.0 || longitude > 180.0) throw new IllegalArgumentException("Invalid longitude.");
+        this.longitude = longitude;
+    }
+
+    @Override
+    public String toString() {
+        String latDir = latitude >= 0 ? "N" : "S";
+        String lonDir = longitude >= 0 ? "E" : "W";
+        return String.format("%s [%s] (Bortle %d | %.2f° %s, %.2f° %s)",
+                name, id, bortleClass, Math.abs(latitude), latDir, Math.abs(longitude), lonDir);
+    }
+}`
+        },
+        SkyConditions: {
+          role: 'Atmospheric & Lunar Conditions · Range Validation',
+          code: `public class SkyConditions {
+    private double cloudCoverPercent;
+    private double moonIlluminationPercent;
+    private int transparency;
+
+    public SkyConditions(double cloudCoverPercent, double moonIlluminationPercent, int transparency) {
+        setCloudCoverPercent(cloudCoverPercent);
+        setMoonIlluminationPercent(moonIlluminationPercent);
+        setTransparency(transparency);
+    }
+
+    public double getCloudCoverPercent() { return cloudCoverPercent; }
+    public void setCloudCoverPercent(double cloudCoverPercent) {
+        if (Double.isNaN(cloudCoverPercent) || cloudCoverPercent < 0.0 || cloudCoverPercent > 100.0)
+            throw new IllegalArgumentException("Cloud cover must be 0.0–100.0.");
+        this.cloudCoverPercent = cloudCoverPercent;
+    }
+
+    public double getMoonIlluminationPercent() { return moonIlluminationPercent; }
+    public void setMoonIlluminationPercent(double moonIlluminationPercent) {
+        if (Double.isNaN(moonIlluminationPercent) || moonIlluminationPercent < 0.0 || moonIlluminationPercent > 100.0)
+            throw new IllegalArgumentException("Moon illumination must be 0.0–100.0.");
+        this.moonIlluminationPercent = moonIlluminationPercent;
+    }
+
+    public int getTransparency() { return transparency; }
+    public void setTransparency(int transparency) {
+        if (transparency < 1 || transparency > 10)
+            throw new IllegalArgumentException("Transparency must be 1–10.");
+        this.transparency = transparency;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Clouds: %.1f%% | Moon: %.1f%% | Transparency: %d/10",
+                cloudCoverPercent, moonIlluminationPercent, transparency);
+    }
+}`
+        },
+        ObservationSession: {
+          role: 'Abstract Base Class · Polymorphic Scoring Contract',
+          code: `import java.time.LocalDate;
+
+public abstract class ObservationSession {
+    private String sessionId;
+    private LocalDate date;
+    private ObservingSite site;
+    private String targetObject;
+    private SkyConditions conditions;
+
+    protected ObservationSession(String sessionId, LocalDate date, ObservingSite site,
+                                 String targetObject, SkyConditions conditions) {
+        setSessionId(sessionId);
+        setDate(date);
+        setSite(site);
+        setTargetObject(targetObject);
+        setConditions(conditions);
+    }
+
+    public abstract double calculateScore();
+    public abstract String getSessionType();
+    public abstract String getScoreBreakdown();
+
+    protected double clampScore(double rawScore) {
+        if (Double.isNaN(rawScore)) return 0.0;
+        return Math.max(0.0, Math.min(100.0, rawScore));
+    }
+
+    // Concrete subclasses: DeepSkySession, SatellitePassSession, LightPollutionSurvey
+}`
+        },
+        ObservationManager: {
+          role: 'Collections (ArrayList + HashMap) · Analytics & CSV I/O',
+          code: `import java.util.*;
+
+public class ObservationManager {
+    private final ArrayList<ObservingSite> sites = new ArrayList<>();
+    private final ArrayList<ObservationSession> logs = new ArrayList<>();
+    private final HashMap<String, ObservingSite> siteById = new HashMap<>();
+
+    public void registerSite(ObservingSite site) {
+        if (site == null || siteById.containsKey(site.getId()))
+            throw new IllegalArgumentException("Invalid or duplicate site.");
+        sites.add(site);
+        siteById.put(site.getId(), site);
+    }
+
+    public ObservingSite getSiteById(String id) { return siteById.get(id); }
+
+    public double addSession(ObservationSession session) {
+        logs.add(session);
+        return session.calculateScore(); // Polymorphic dispatch
+    }
+
+    public List<ObservationSession> searchLogs(String keyword) { /* case-insensitive filter */ }
+    public List<ObservationSession> filterByType(String type) { /* type filter */ }
+    public List<ObservationSession> sortLogsByScoreDescending() { /* Comparator sort */ }
+    public SiteComparisonResult compareSites() { /* ranks sites & returns top recommendation */ }
+    public boolean saveSitesToCsv(String path) { /* java.io BufferedWriter */ }
+    public int loadSitesFromCsv(String path) { /* java.io BufferedReader */ }
+    public boolean saveLogsToCsv(String path) { /* java.io BufferedWriter */ }
+    public int loadLogsFromCsv(String path) { /* reconstructs concrete subclasses */ }
+}`
+        },
+        Main: {
+          role: 'Console CLI Entry Point · Validated Scanner & Ethiopian Demo Sites',
+          code: `import java.io.File;
+import java.util.Scanner;
+
+public class Main {
+    private static final String SITES_CSV = "sites.csv";
+    private static final String LOGS_CSV = "logs.csv";
+
+    public static void main(String[] args) {
+        ObservationManager manager = new ObservationManager();
+        Scanner scanner = new Scanner(System.in);
+
+        if (new File(SITES_CSV).exists()) {
+            manager.loadSitesFromCsv(SITES_CSV);
+            manager.loadLogsFromCsv(LOGS_CSV);
+        } else {
+            manager.registerSite(new ObservingSite("bale-mountains", "Bale Mountains Plateau", 2, 6.83, 39.73));
+            manager.registerSite(new ObservingSite("entoto-eorc", "Entoto Observatory (EORC)", 4, 9.10, 38.76));
+            manager.registerSite(new ObservingSite("sululta-plains", "Sululta Plains", 5, 9.18, 38.75));
+            manager.registerSite(new ObservingSite("sit-rooftop", "SIT Campus Rooftop", 7, 8.88, 38.81));
+        }
+
+        // Menu: 1) Register Site, 2) View/Update Sites, 3) Log Observation,
+        //       4) Compare & Rank Sites, 5) Search/Filter/Sort Logs, 6) Save & Load CSV, 0) Exit
+    }
+}`
+        }
+      };
+
+      const javaCodeEl = document.querySelector('#java-source-code code');
+      const javaRoleEl = document.getElementById('java-file-role');
+      const javaTabs = document.querySelectorAll('.java-file-tab');
+
+      function renderJavaTab(key) {
+        const entry = javaSources[key];
+        if (!entry || !javaCodeEl) return;
+        javaCodeEl.textContent = entry.code;
+        if (javaRoleEl) javaRoleEl.textContent = entry.role;
+        javaTabs.forEach(btn => {
+          const active = btn.dataset.javaTab === key;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.classList.toggle('border-primary', active);
+          btn.classList.toggle('text-primary', active);
+          btn.classList.toggle('bg-surface-container-lowest', active);
+          btn.classList.toggle('rounded-t', active);
+          btn.classList.toggle('border-transparent', !active);
+          btn.classList.toggle('text-on-surface-variant', !active);
+        });
+      }
+
+      javaTabs.forEach(btn => {
+        btn.addEventListener('click', () => renderJavaTab(btn.dataset.javaTab));
+      });
+      renderJavaTab('ObservingSite');
+
+      syncSiteDropdown();
+      updateLiveScorer();
+      renderAllTables();
+    })();
+  </script>
+
+
+</body></html>
