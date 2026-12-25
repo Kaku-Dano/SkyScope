@@ -1,7 +1,10 @@
+```java
 import java.io.File;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.List;
 import java.util.Scanner;
+import java.time.DateTimeException;
 
 /**
  * Console CLI entry point for SkyScope (CS2010 Object-Oriented Programming - Group 05).
@@ -26,7 +29,7 @@ public class Main {
         boolean running = true;
         while (running) {
             printMenu(manager);
-            int choice = readInt(scanner, "Select an option (0-7): ", 0, 7);
+            int choice = readInt(scanner, "Select an option (0-8): ", 0, 8);
             System.out.println();
 
             switch (choice) {
@@ -56,6 +59,9 @@ public class Main {
                     int sLoaded = manager.loadSitesFromCsv(SITES_CSV);
                     int lLoaded = manager.loadLogsFromCsv(LOGS_CSV);
                     System.out.printf("Reloaded %d sites and %d logs from CSV.%n", sLoaded, lLoaded);
+                    break;
+                case 8:
+                    handleLunarCalendar(scanner);
                     break;
                 case 0:
                     running = false;
@@ -87,8 +93,71 @@ public class Main {
         System.out.println("5. Search / Filter / Sort Observation Logs");
         System.out.println("6. Save Data to CSV");
         System.out.println("7. Load Data from CSV");
+        System.out.println("8. Lunar Phase Calendar");
         System.out.println("0. Exit");
         System.out.println("------------------------------------------------------------");
+    }
+
+    /**
+     * Opens the Lunar Calendar as a feature inside the main SkyScope application.
+     * The user can return to the main menu without terminating SkyScope.
+     */
+    private static void handleLunarCalendar(Scanner scanner) {
+        boolean running = true;
+
+        while (running) {
+            System.out.println("\n======================================");
+            System.out.println("       SKYSCOPE LUNAR CALENDAR");
+            System.out.println("======================================");
+            System.out.println("1. Show this month's lunar calendar");
+            System.out.println("2. Show a selected month's calendar");
+            System.out.println("3. Show lunar information for a date");
+            System.out.println("0. Return to SkyScope Main Menu");
+            System.out.println("--------------------------------------");
+
+            int choice = readInt(scanner, "Choose an option (0-3): ", 0, 3);
+
+            try {
+                switch (choice) {
+                    case 1:
+                        YearMonth currentMonth = YearMonth.now();
+                        LunarCalendar.printMonth(
+                                currentMonth.getYear(),
+                                currentMonth.getMonthValue());
+                        break;
+
+                    case 2:
+                        int year = readInt(scanner, "Enter year (1-9999): ", 1, 9999);
+                        int month = readInt(scanner, "Enter month (1-12): ", 1, 12);
+
+                        LunarCalendar.printMonth(year, month);
+                        break;
+
+                    case 3:
+                        String inputDate = readNonBlank(
+                                scanner, "Enter date (YYYY-MM-DD): ");
+
+                        LocalDate date = LocalDate.parse(inputDate);
+                        LunarCalendar.printDay(date);
+                        break;
+
+                    case 0:
+                        running = false;
+                        System.out.println("Returning to SkyScope Main Menu...");
+                        break;
+
+                    default:
+                        System.out.println("Invalid option.");
+                }
+            } catch (DateTimeException ex) {
+                System.out.println("Invalid date or month. Please check your input.");
+            }
+
+            if (running) {
+                System.out.println("\nPress Enter to continue...");
+                scanner.nextLine();
+            }
+        }
     }
 
     private static void handleRegisterSite(Scanner scanner, ObservationManager manager) {
@@ -270,3 +339,4 @@ public class Main {
         }
     }
 }
+```
