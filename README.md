@@ -19,9 +19,7 @@ src/
 ├── SkyScopeTest.java         # Standalone unit & integration test suite
 ├── MoonPhase.java              # Enum defining the eight recognized lunar phases
 ├── MoonPhaseCalculator.java    # Calculates lunar phase, Moon age & illumination percentage
-├── LunarCalendar.java          # Generates monthly lunar calendars with daily phase information
-└── LunarCalendarApp.java       # Standalone console interface for the Lunar Calendar module
-
+└── LunarCalendar.java          # Generates monthly lunar calendars with daily phase information
 ```
 
 ## Compile & Run (Java 17+)
