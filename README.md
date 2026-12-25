@@ -20,8 +20,8 @@ src/
 ├── MoonPhase.java              # Enum defining the eight recognized lunar phases
 ├── MoonPhaseCalculator.java    # Calculates lunar phase, Moon age & illumination percentage
 ├── LunarCalendar.java          # Generates monthly lunar calendars with daily phase information
-├── LunarCalendarApp.java       # Standalone console interface for the Lunar Calendar module
-└── LunarCalendarTest.java      # Tests lunar phase calculations and illumination values
+└── LunarCalendarApp.java       # Standalone console interface for the Lunar Calendar module
+
 ```
 
 ## Compile & Run (Java 17+)
