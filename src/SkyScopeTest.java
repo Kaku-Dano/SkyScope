@@ -1,3 +1,4 @@
+```java
 import java.io.File;
 import java.time.LocalDate;
 import java.util.List;
@@ -16,6 +17,11 @@ public class SkyScopeTest {
         testPolymorphicScoring();
         testManagerSearchAndRanking();
         testCsvRoundTrip();
+
+        // Lunar Calendar tests
+        testPhaseIsNotNull();
+        testIlluminationRange();
+        testMoonAgeRange();
 
         System.out.printf("%nTest Summary: %d passed, %d failed.%n", passed, failed);
         if (failed > 0) {
@@ -101,6 +107,33 @@ public class SkyScopeTest {
         }
     }
 
+    // Lunar Calendar tests integrated into the SkyScope test suite
+
+    private static void testPhaseIsNotNull() {
+        MoonPhase phase = MoonPhaseCalculator.getPhase(
+                LocalDate.of(2026, 12, 25));
+
+        assertTrue("Lunar phase is not null", phase != null);
+    }
+
+    private static void testIlluminationRange() {
+        double illumination =
+                MoonPhaseCalculator.getIlluminationPercent(
+                        LocalDate.of(2026, 12, 25));
+
+        assertTrue("Lunar illumination is between 0 and 100",
+                illumination >= 0.0 && illumination <= 100.0);
+    }
+
+    private static void testMoonAgeRange() {
+        double age = MoonPhaseCalculator.getMoonAgeDays(
+                LocalDate.of(2026, 12, 25));
+
+        assertTrue("Moon age is within the synodic month range",
+                age >= 0.0
+                        && age < MoonPhaseCalculator.getSynodicMonthDays());
+    }
+
     private static void assertTrue(String label, boolean condition) {
         if (condition) {
             passed++;
@@ -111,3 +144,4 @@ public class SkyScopeTest {
         }
     }
 }
+```
