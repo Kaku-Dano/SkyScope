@@ -16,7 +16,12 @@ src/
 ├── LightPollutionSurvey.java # Concrete subclass for SQM-L skyglow surveys
 ├── ObservationManager.java   # ArrayList + HashMap storage, search/filter/sort, CSV I/O
 ├── Main.java                 # Console CLI with default Ethiopian observing sites
-└── SkyScopeTest.java         # Standalone unit & integration test suite
+├── SkyScopeTest.java         # Standalone unit & integration test suite
+├── MoonPhase.java              # Enum defining the eight recognized lunar phases
+├── MoonPhaseCalculator.java    # Calculates lunar phase, Moon age & illumination percentage
+├── LunarCalendar.java          # Generates monthly lunar calendars with daily phase information
+├── LunarCalendarApp.java       # Standalone console interface for the Lunar Calendar module
+└── LunarCalendarTest.java      # Tests lunar phase calculations and illumination values
 ```
 
 ## Compile & Run (Java 17+)
