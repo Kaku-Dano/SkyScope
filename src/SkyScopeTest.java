@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 /**
- * Zero-dependency integration and unit test runner for SkyScope OOP classes.
+ * Zero dependency integration and unit test runner for SkyScope OOP classes.
  * Run with: javac *.java && java SkyScopeTest
  */
 public class SkyScopeTest {
