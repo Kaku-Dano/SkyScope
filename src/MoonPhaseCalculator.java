@@ -3,11 +3,8 @@ import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 
 /**
- * Estimates the Moon's phase and illuminated fraction using its age in the
- * synodic month. This is suitable for an educational calendar, not navigation
- * or precision astronomical work.
- *
- * No external libraries are required.
+ * Estimates the Moon's phase and illuminated fraction using its age in the synodic month. 
+    This is suitable for an educational calendar, not navigation or precision astronomical work.
  */
 public final class MoonPhaseCalculator {
     private static final double SYNODIC_MONTH_DAYS = 29.530588853;
