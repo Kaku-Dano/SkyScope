@@ -94,7 +94,7 @@ public abstract class ObservationSession {
      * Subclass-specific numeric metric serialized to CSV.
      */
     public abstract String getExtraMetricCsv();
-
+// Keeps the observation quality score within the required range of 0 to 100.
     protected double clampScore(double rawScore) {
         if (Double.isNaN(rawScore)) {
             return 0.0;
