@@ -1,5 +1,6 @@
 /**
  * Encapsulated atmospheric and lunar sky conditions recorded during an observation session.
+ * Stores cloud cover, moon illumination, and atmospheric transparency.
  */
 public class SkyConditions {
     private double cloudCoverPercent;
