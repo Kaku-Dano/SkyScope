@@ -1,3 +1,4 @@
+// Legacy import notes:
 // import java.io.BufferedReader;
 // import java.io.BufferedWriter;
 // import java.io.FileReader;
@@ -168,7 +169,9 @@ public class ObservationManager {
         List<SiteSummary> ranked = compareSites();
         return ranked.isEmpty() ? null : ranked.get(0);
     }
+
     // --- CSV Persistence (RFC-4180 safe quoting/parsing) ---
+
     public boolean saveSitesToCsv(String filePath) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
             writer.write("id,name,bortleClass,latitude,longitude,bestFor");
