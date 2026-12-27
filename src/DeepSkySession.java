@@ -2,7 +2,6 @@ import java.time.LocalDate;
 
 /**
  * Observation session for faint deep-sky objects (galaxies, nebulae, star clusters).
- * Heavily weights dark Bortle skies and low moonlight.
  */
 public class DeepSkySession extends ObservationSession {
     private double targetMagnitude;
