@@ -88,7 +88,7 @@ public class ObservingSite {
     public void setBestFor(String bestFor) {
         this.bestFor = (bestFor == null || bestFor.isBlank()) ? "General Observing" : bestFor.trim();
     }
-
+// Updates the site's information while applying the validation rules of each setter.
     public void updateSite(String newName, int newBortleClass, double newLatitude, double newLongitude, String newBestFor) {
         setName(newName);
         setBortleClass(newBortleClass);
