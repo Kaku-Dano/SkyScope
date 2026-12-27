@@ -51,7 +51,7 @@ public class ObservingSite {
     public int getBortleClass() {
         return bortleClass;
     }
-
+// Checks that the Bortle class is within the valid range of 1 to 9.
     public void setBortleClass(int bortleClass) {
         if (bortleClass < 1 || bortleClass > 9) {
             throw new IllegalArgumentException("Bortle class must be between 1 and 9.");
