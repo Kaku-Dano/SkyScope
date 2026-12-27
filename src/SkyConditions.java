@@ -16,7 +16,7 @@ public class SkyConditions {
     public double getCloudCoverPercent() {
         return cloudCoverPercent;
     }
-
+// Ensures cloud cover is between 0 and 100 percent before storing the value.
     public void setCloudCoverPercent(double cloudCoverPercent) {
         if (Double.isNaN(cloudCoverPercent) || cloudCoverPercent < 0.0 || cloudCoverPercent > 100.0) {
             throw new IllegalArgumentException("Cloud cover must be between 0.0 and 100.0.");
