@@ -1,6 +1,16 @@
-import java.io.*;
+// import java.io.BufferedReader;
+// import java.io.BufferedWriter;
+// import java.io.FileReader;
+// import java.io.FileWriter;
+// import java.io.IOException;
 import java.time.LocalDate;
+// import java.util.ArrayList;
+// import java.util.Collections;
+// import java.util.Comparator;
+// import java.util.HashMap;
+// import java.util.List;
 import java.util.*;
+import java.io.*;
 
 /**
  * Central manager for observing sites, observation session logs, search/filter/sort analytics,
@@ -158,9 +168,7 @@ public class ObservationManager {
         List<SiteSummary> ranked = compareSites();
         return ranked.isEmpty() ? null : ranked.get(0);
     }
-
     // --- CSV Persistence (RFC-4180 safe quoting/parsing) ---
-
     public boolean saveSitesToCsv(String filePath) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
             writer.write("id,name,bortleClass,latitude,longitude,bestFor");
@@ -185,7 +193,7 @@ public class ObservationManager {
     public int loadSitesFromCsv(String filePath) {
         int loaded = 0;
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
-            String line = reader.readLine(); // skip CSV header
+            String line = reader.readLine(); // skip header
             if (line == null) return 0;
 
             sites.clear();
@@ -240,7 +248,7 @@ public class ObservationManager {
     public int loadLogsFromCsv(String filePath) {
         int loaded = 0;
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
-            String line = reader.readLine(); // skip CSV header
+            String line = reader.readLine(); // skip header
             if (line == null) return 0;
 
             logs.clear();
