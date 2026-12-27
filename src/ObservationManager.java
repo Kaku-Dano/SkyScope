@@ -1,22 +1,14 @@
-// import java.io.BufferedReader;
-// import java.io.BufferedWriter;
-// import java.io.FileReader;
-// import java.io.FileWriter;
-// import java.io.IOException;
 import java.time.LocalDate;
-// import java.util.ArrayList;
-// import java.util.Collections;
-// import java.util.Comparator;
-// import java.util.HashMap;
-// import java.util.List;
 import java.util.*;
 import java.io.*;
+
 
 /**
  * Central manager for observing sites, observation session logs, search/filter/sort analytics,
  * site comparison rankings, and local CSV file persistence.
  */
 public class ObservationManager {
+
     private final ArrayList<ObservingSite> sites = new ArrayList<>();
     private final ArrayList<ObservationSession> logs = new ArrayList<>();
     private final HashMap<String, ObservingSite> siteById = new HashMap<>();
@@ -25,6 +17,7 @@ public class ObservationManager {
      * Value object representing a ranked observing site in comparison reports.
      */
     public static class SiteSummary {
+
         private final ObservingSite site;
         private final double averageScore;
         private final int sessionCount;
@@ -299,7 +292,6 @@ public class ObservationManager {
         return loaded;
     }
 
-    // Internal CSV formatting & parsing helpers
     private static String escapeCsv(String value) {
         if (value == null) return "";
         if (value.contains(",") || value.contains("\"") || value.contains("\n") || value.contains("\r")) {
