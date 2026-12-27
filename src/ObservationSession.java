@@ -10,7 +10,7 @@ public abstract class ObservationSession {
     private ObservingSite site;
     private String targetObject;
     private SkyConditions conditions;
-
+// Initializes a new observation session and validates its information using setters.
     protected ObservationSession(String sessionId, LocalDate date, ObservingSite site,
                                  String targetObject, SkyConditions conditions) {
         setSessionId(sessionId);
