@@ -11,7 +11,7 @@ public class ObservingSite {
     private double latitude;
     private double longitude;
     private String bestFor;
-
+// Creates an observing site and automatically suggests its suitable observation type.
     public ObservingSite(String id, String name, int bortleClass, double latitude, double longitude) {
         this(id, name, bortleClass, latitude, longitude,
                 bortleClass <= 3 ? "Deep-Sky & Light Survey" : "Satellite Pass & Planetary");
