@@ -1,4 +1,3 @@
-// Legacy import notes:
 // import java.io.BufferedReader;
 // import java.io.BufferedWriter;
 // import java.io.FileReader;
@@ -87,7 +86,7 @@ public class ObservationManager {
             registerSite(session.getSite());
         }
         logs.add(session);
-        return session.calculateScore(); // Polymorphic dispatch
+        return session.calculateScore(); // Polymorphic dispatch across session types
     }
 
     public List<ObservationSession> searchLogs(String keyword) {
