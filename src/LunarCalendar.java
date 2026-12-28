@@ -17,6 +17,7 @@ public final class LunarCalendar {
      * and illumination percentage.
      */
     public static void printMonth(int year, int month) {
+        // Build YearMonth to resolve month length and display name.
         YearMonth yearMonth = YearMonth.of(year, month);
 
         System.out.println();
@@ -28,12 +29,14 @@ public final class LunarCalendar {
                 "Date", "Moon Phase", "Illumination");
         System.out.println("----------------------------------------------");
 
+        // Iterate 1-based day numbers across the month.
         for (int day = 1; day <= yearMonth.lengthOfMonth(); day++) {
             LocalDate date = yearMonth.atDay(day);
             MoonPhase phase = MoonPhaseCalculator.getPhase(date);
             double illumination =
                     MoonPhaseCalculator.getIlluminationPercent(date);
 
+            // Flag only the first matching threshold window.
             String note = "";
             if (MoonPhaseCalculator.isNearNewMoon(date, 2.0)) {
                 note = "  * Good deep-sky window";
@@ -55,6 +58,7 @@ public final class LunarCalendar {
      * Prints the lunar information for one date.
      */
     public static void printDay(LocalDate date) {
+        // Query phase, illumination, and age separately from the calculator.
         MoonPhase phase = MoonPhaseCalculator.getPhase(date);
         double illumination =
                 MoonPhaseCalculator.getIlluminationPercent(date);
