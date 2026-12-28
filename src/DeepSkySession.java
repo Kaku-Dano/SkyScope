@@ -26,15 +26,7 @@ public class DeepSkySession extends ObservationSession {
         this.targetMagnitude = targetMagnitude;
     }
 
-    @Override
-    public double calculateScore() {
-        double cloudPenalty = Math.round(getConditions().getCloudCoverPercent() * 0.65);
-        double moonPenalty = Math.round(getConditions().getMoonIlluminationPercent() * 0.35);
-        double bortlePenalty = (getSite().getBortleClass() - 1) * 5.0;
-        double transBonus = getConditions().getTransparency() * 2.0;
-
-        double raw = 86.0 - cloudPenalty - moonPenalty - bortlePenalty + transBonus;
-        return clampScore(raw);
+    
     }
 
     @Override
