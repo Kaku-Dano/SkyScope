@@ -9,6 +9,7 @@ import java.time.DateTimeException;
  * Console CLI entry point for SkyScope (CS2010 Object-Oriented Programming - Group 05).
  */
 public class Main {
+    // Default CSV filenames in current working directory.
     private static final String SITES_CSV = "sites.csv";
     private static final String LOGS_CSV = "logs.csv";
 
@@ -16,8 +17,10 @@ public class Main {
         ObservationManager manager = new ObservationManager();
         Scanner scanner = new Scanner(System.in);
 
+        // Load saved CSV data if sites.csv exists; otherwise populate in-memory defaults.
         if (new File(SITES_CSV).exists()) {
             int sCount = manager.loadSitesFromCsv(SITES_CSV);
+            // Only read logs.csv when present to avoid missing-file errors.
             int lCount = new File(LOGS_CSV).exists() ? manager.loadLogsFromCsv(LOGS_CSV) : 0;
             System.out.printf("Loaded %d sites and %d observation logs from CSV.%n", sCount, lCount);
         } else {
@@ -26,6 +29,7 @@ public class Main {
         }
 
         boolean running = true;
+        // Main CLI dispatch loop.
         while (running) {
             printMenu(manager);
             int choice = readInt(scanner, "Select an option (0-8): ", 0, 8);
@@ -48,6 +52,7 @@ public class Main {
                     handleSearchFilterSortLogs(scanner, manager);
                     break;
                 case 6:
+                    // Persist both tables; report warning if either write fails.
                     boolean sOk = manager.saveSitesToCsv(SITES_CSV);
                     boolean lOk = manager.saveLogsToCsv(LOGS_CSV);
                     System.out.println((sOk && lOk)
@@ -55,6 +60,7 @@ public class Main {
                             : "Warning: One or more CSV files failed to save.");
                     break;
                 case 7:
+                    // Reload overwrites current manager state from disk.
                     int sLoaded = manager.loadSitesFromCsv(SITES_CSV);
                     int lLoaded = manager.loadLogsFromCsv(LOGS_CSV);
                     System.out.printf("Reloaded %d sites and %d logs from CSV.%n", sLoaded, lLoaded);
@@ -78,6 +84,7 @@ public class Main {
         System.out.println("\n============================================================");
         System.out.println("   SKYSCOPE - Night-Sky Observation & Quality Workbench");
         System.out.println("============================================================");
+        // Guard against null when no sites or scores exist yet.
         if (best != null) {
             System.out.printf("Top Site: %s (Bortle %d | Avg %.1f/100)%n",
                     best.getSite().getName(), best.getSite().getBortleClass(), best.getAverageScore());
@@ -104,6 +111,7 @@ public class Main {
     private static void handleLunarCalendar(Scanner scanner) {
         boolean running = true;
 
+        // Submenu loop; exits only on option 0.
         while (running) {
             System.out.println("\n======================================");
             System.out.println("       SKYSCOPE LUNAR CALENDAR");
@@ -149,6 +157,7 @@ public class Main {
                         System.out.println("Invalid option.");
                 }
             } catch (DateTimeException ex) {
+                // Catches invalid calendar dates (e.g., Feb 30) and ISO parse failures.
                 System.out.println("Invalid date or month. Please check your input.");
             }
 
@@ -162,11 +171,13 @@ public class Main {
     private static void handleRegisterSite(Scanner scanner, ObservationManager manager) {
         System.out.println("--- Register New Observing Site ---");
         String name = readNonBlank(scanner, "Site name (e.g., Menagesha Suba Forest): ");
+        // Normalize name to a kebab-case slug for default ID.
         String defaultId = name.toLowerCase().replaceAll("[^a-z0-9]+", "-").replaceAll("^-|-$", "");
         String id = readOptional(scanner, "Site ID [Enter for '" + defaultId + "']: ", defaultId);
         int bortle = readInt(scanner, "Bortle class (1-9): ", 1, 9);
         double lat = readDouble(scanner, "Latitude (-90 to 90, e.g., 9.01): ", -90.0, 90.0);
         double lon = readDouble(scanner, "Longitude (-180 to 180, e.g., 38.55): ", -180.0, 180.0);
+        // Dark skies (Bortle <= 3) default to deep-sky; brighter sites default to satellite passes.
         String bestFor = readOptional(scanner, "Best for [Enter for default]: ",
                 bortle <= 3 ? "Deep-Sky & Light Survey" : "Satellite Pass");
 
@@ -189,6 +200,7 @@ public class Main {
         String ans = readOptional(scanner, "Update a site? (y/N): ", "n");
         if (!ans.equalsIgnoreCase("y")) return;
 
+        // Convert 1-based user selection to 0-based list index.
         int idx = readInt(scanner, "Select site number (1-" + sites.size() + "): ", 1, sites.size()) - 1;
         ObservingSite s = sites.get(idx);
 
@@ -225,10 +237,12 @@ public class Main {
         int trans = readInt(scanner, "Atmospheric transparency (1-10): ", 1, 10);
 
         SkyConditions cond = new SkyConditions(cloud, moon, trans);
+        // Sequential ID based on current log count; not guaranteed unique after deletions.
         String sessionId = "OBS-" + (manager.getLogs().size() + 1);
         LocalDate today = LocalDate.now();
         ObservationSession session;
 
+        // Instantiate concrete subclass for polymorphic scoring.
         if (typeChoice == 1) {
             double mag = readDouble(scanner, "Target apparent magnitude (e.g., 3.4): ", -10.0, 25.0);
             session = new DeepSkySession(sessionId, today, site, target, cond, mag);
@@ -258,6 +272,7 @@ public class Main {
         int mode = readInt(scanner, "Choose view (1-4): ", 1, 4);
         List<ObservationSession> list;
 
+        // Dispatch query mode to corresponding manager operation.
         if (mode == 2) {
             String keyword = readNonBlank(scanner, "Enter keyword (site, target, type): ");
             list = manager.searchLogs(keyword);
@@ -281,6 +296,7 @@ public class Main {
     }
 
     private static void seedDefaultEthiopianData(ObservationManager manager) {
+        // Register baseline sites before adding sessions that reference them.
         ObservingSite bale = new ObservingSite("bale-mountains", "Bale Mountains Plateau", 2, 6.83, 39.73, "Deep-Sky & Light Survey");
         ObservingSite entoto = new ObservingSite("entoto-eorc", "Entoto Observatory (EORC)", 4, 9.10, 38.76, "Deep-Sky & Satellite Pass");
         ObservingSite sululta = new ObservingSite("sululta-plains", "Sululta Plains", 5, 9.18, 38.75, "Satellite Pass & Planetary");
@@ -291,6 +307,7 @@ public class Main {
         manager.registerSite(sululta);
         manager.registerSite(sit);
 
+        // Seed sample sessions across all three ObservationSession subclasses.
         manager.addSession(new DeepSkySession("OBS-1", LocalDate.of(2026, 12, 6), bale, "M31 Andromeda Galaxy", new SkyConditions(6, 10, 9), 3.4));
         manager.addSession(new SatellitePassSession("OBS-2", LocalDate.of(2026, 12, 4), entoto, "ISS Zenith Pass (-3.8m)", new SkyConditions(14, 22, 8), 82));
         manager.addSession(new LightPollutionSurvey("OBS-3", LocalDate.of(2026, 12, 1), bale, "Zenith SQM-L Survey", new SkyConditions(8, 5, 9), 21.7));
@@ -300,6 +317,7 @@ public class Main {
     }
 
     private static String readNonBlank(Scanner scanner, String prompt) {
+        // Loop until trimmed input is non-empty.
         while (true) {
             System.out.print(prompt);
             String line = scanner.nextLine().trim();
@@ -315,6 +333,7 @@ public class Main {
     }
 
     private static int readInt(Scanner scanner, String prompt, int min, int max) {
+        // Retry until input parses as an integer inside [min, max].
         while (true) {
             System.out.print(prompt);
             String line = scanner.nextLine().trim();
@@ -327,6 +346,7 @@ public class Main {
     }
 
     private static double readDouble(Scanner scanner, String prompt, double min, double max) {
+        // Retry until input parses as a double inside [min, max].
         while (true) {
             System.out.print(prompt);
             String line = scanner.nextLine().trim();
