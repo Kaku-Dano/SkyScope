@@ -3,10 +3,11 @@ import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 
 /**
- * Estimates the Moon's phase and illuminated fraction using its age in the synodic month. 
-    This is suitable for an educational calendar, not navigation or precision astronomical work.
+ * Estimates the Moon's phase and illuminated fraction using its age in the synodic month.
+ * This is suitable for an educational calendar, not navigation or precision astronomical work.
  */
 public final class MoonPhaseCalculator {
+    // Mean synodic lunar cycle length in days.
     private static final double SYNODIC_MONTH_DAYS = 29.530588853;
 
     /*
@@ -15,6 +16,7 @@ public final class MoonPhaseCalculator {
      */
     private static final double REFERENCE_NEW_MOON_JD = 2451550.1;
 
+    // Ordered 8-bucket cycle matching phaseIndex modulo 8.
     private static final MoonPhase[] PHASES = {
         MoonPhase.NEW_MOON,
         MoonPhase.WAXING_CRESCENT,
@@ -35,6 +37,7 @@ public final class MoonPhaseCalculator {
      */
     public static MoonPhase getPhase(LocalDate date) {
         double age = getMoonAgeDays(date);
+        // Shift by half a bucket (+0.5) so buckets center on each nominal phase.
         int phaseIndex = (int) Math.floor((age / SYNODIC_MONTH_DAYS) * 8.0 + 0.5);
         return PHASES[phaseIndex % 8];
     }
@@ -45,6 +48,7 @@ public final class MoonPhaseCalculator {
      */
     public static double getIlluminationPercent(LocalDate date) {
         double age = getMoonAgeDays(date);
+        // Cosine illumination model: 0 at new moon, 1 at full moon.
         double fraction = (1.0 - Math.cos(2.0 * Math.PI * age
                 / SYNODIC_MONTH_DAYS)) / 2.0;
         return fraction * 100.0;
@@ -60,6 +64,7 @@ public final class MoonPhaseCalculator {
         double elapsed = julianDate - REFERENCE_NEW_MOON_JD;
         double age = elapsed % SYNODIC_MONTH_DAYS;
 
+        // Normalize negative remainder for dates before the reference epoch.
         if (age < 0.0) {
             age += SYNODIC_MONTH_DAYS;
         }
@@ -79,11 +84,13 @@ public final class MoonPhaseCalculator {
                 + dateTime.getSecond() / 3600.0
                 + dateTime.getNano() / 3_600_000_000_000.0;
 
+        // Treat Jan/Feb as months 13/14 of the prior year for the Gregorian formula.
         if (month <= 2) {
             year--;
             month += 12;
         }
 
+        // Gregorian calendar century correction terms.
         int a = year / 100;
         int b = 2 - a + a / 4;
 
@@ -99,6 +106,7 @@ public final class MoonPhaseCalculator {
      */
     public static boolean isNearNewMoon(LocalDate date, double windowDays) {
         double age = getMoonAgeDays(date);
+        // Wrap distance across the 0 / synodic-month boundary.
         double distanceFromNewMoon = Math.min(
                 age, SYNODIC_MONTH_DAYS - age);
         return distanceFromNewMoon <= windowDays;
