@@ -52,3 +52,5 @@ public class SkyConditions {
                 cloudCoverPercent, moonIlluminationPercent, transparency);
     }
 }
+
+// end of line
